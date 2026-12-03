@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4NMX06H1Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-C4NMX06H1Z');
-</script>
 <meta charset="utf-8">
 
 <meta
@@ -511,8 +503,7 @@ button:focus-visible{
     </label>
 
     <div class="info">
-      <strong>Importante:</strong>
-      todos los puntos se escriben en <strong>LaTeX</strong>, sin usar
+      Los puntos se escriben en <strong>LaTeX</strong>, sin usar
       los signos <code>$</code>.
       Separa los puntos mediante punto y coma <code>;</code>.
       Los puntos se mostrarán <strong>exactamente en el orden en que los ingreses</strong>.
@@ -520,6 +511,8 @@ button:focus-visible{
       <br><br>
       Ejemplo:
       <code>\alpha ; \frac{\pi}{2} ; \ln 3 ; \sqrt{5}</code>
+      <br><br>
+      Puedes dejar este campo <strong>vacío</strong> si la recta no tiene puntos.
     </div>
 
     <input
@@ -578,6 +571,7 @@ button:focus-visible{
       <code>f'(\alpha)</code>.
       Si activas <strong>Multiplicidad par</strong>,
       el punto se dibuja con dos rayitas verticales.
+      También puedes ocultar la etiqueta que aparece debajo de cada punto.
     </div>
 
     <div
@@ -712,6 +706,7 @@ let points = [];
 let intervalValues = [];
 let topValues = [];
 let evenMultiplicity = [];
+let showPointLabel = [];
 let lastSvg = null;
 let renderVersion = 0;
 
@@ -735,16 +730,6 @@ function prepareState(){
     readPoints();
 
 
-  if(points.length === 0){
-
-    $('err').textContent =
-      'Ingresa al menos un punto.';
-
-    return false;
-
-  }
-
-
   $('err').textContent =
     '';
 
@@ -760,6 +745,7 @@ function prepareState(){
 
   }
 
+
   intervalValues.length =
     points.length + 1;
 
@@ -769,6 +755,7 @@ function prepareState(){
     topValues.push('0');
 
   }
+
 
   topValues.length =
     points.length;
@@ -780,7 +767,19 @@ function prepareState(){
 
   }
 
+
   evenMultiplicity.length =
+    points.length;
+
+
+  while(showPointLabel.length < points.length){
+
+    showPointLabel.push(true);
+
+  }
+
+
+  showPointLabel.length =
     points.length;
 
 
@@ -832,17 +831,12 @@ function visiblePointLabel(tex){
 
 function buildControls(){
 
-  if(!prepareState()){
-
-    $('intervals').innerHTML = '';
-    $('tops').innerHTML = '';
-    return;
-
-  }
+  prepareState();
 
 
   const I =
     $('intervals');
+
 
   I.innerHTML =
     '';
@@ -855,6 +849,7 @@ function buildControls(){
       ? '−∞'
       : visiblePointLabel(points[i-1]);
 
+
     const right =
       i === points.length
       ? '+∞'
@@ -864,6 +859,7 @@ function buildControls(){
     const card =
       document.createElement('div');
 
+
     card.className =
       'cell';
 
@@ -871,8 +867,10 @@ function buildControls(){
     const title =
       document.createElement('b');
 
+
     title.textContent =
       `Intervalo ${i+1}`;
+
 
     card.appendChild(title);
 
@@ -880,11 +878,14 @@ function buildControls(){
     const literal =
       document.createElement('div');
 
+
     literal.className =
       'interval-label-visible';
 
+
     literal.textContent =
       `(${left} ; ${right})`;
+
 
     card.appendChild(literal);
 
@@ -892,23 +893,33 @@ function buildControls(){
     const input =
       document.createElement('input');
 
+
     input.type =
       'text';
+
 
     input.spellcheck =
       false;
 
+
     input.value =
       intervalValues[i];
+
 
     input.placeholder =
       'LaTeX';
 
+
     input.oninput =
       ()=>{
-        intervalValues[i] = input.value;
+
+        intervalValues[i] =
+          input.value;
+
         render();
+
       };
+
 
     card.appendChild(input);
 
@@ -916,43 +927,89 @@ function buildControls(){
     const quick =
       document.createElement('div');
 
+
     quick.className =
       'quick';
 
 
     quick.appendChild(
-      quickButton('+','+',v=>{
-        intervalValues[i] = v;
-        input.value = v;
-        render();
-      })
+      quickButton(
+        '+',
+        '+',
+        v=>{
+
+          intervalValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
     );
 
-    quick.appendChild(
-      quickButton('−','-',v=>{
-        intervalValues[i] = v;
-        input.value = v;
-        render();
-      })
-    );
 
     quick.appendChild(
-      quickButton('∄','\\nexists',v=>{
-        intervalValues[i] = v;
-        input.value = v;
-        render();
-      })
+      quickButton(
+        '−',
+        '-',
+        v=>{
+
+          intervalValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
     );
 
+
     quick.appendChild(
-      quickButton('vacío','',v=>{
-        intervalValues[i] = v;
-        input.value = v;
-        render();
-      })
+      quickButton(
+        '∄',
+        '\\nexists',
+        v=>{
+
+          intervalValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
     );
+
+
+    quick.appendChild(
+      quickButton(
+        'vacío',
+        '',
+        v=>{
+
+          intervalValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
+    );
+
 
     card.appendChild(quick);
+
 
     I.appendChild(card);
 
@@ -961,6 +1018,7 @@ function buildControls(){
 
   const T =
     $('tops');
+
 
   T.innerHTML =
     '';
@@ -971,6 +1029,7 @@ function buildControls(){
     const card =
       document.createElement('div');
 
+
     card.className =
       'cell';
 
@@ -978,8 +1037,10 @@ function buildControls(){
     const title =
       document.createElement('b');
 
+
     title.textContent =
       `Punto ${i+1}`;
+
 
     card.appendChild(title);
 
@@ -987,11 +1048,14 @@ function buildControls(){
     const literal =
       document.createElement('div');
 
+
     literal.className =
       'point-label-visible';
 
+
     literal.textContent =
       visiblePointLabel(point);
+
 
     card.appendChild(literal);
 
@@ -999,29 +1063,40 @@ function buildControls(){
     const input =
       document.createElement('input');
 
+
     input.type =
       'text';
+
 
     input.spellcheck =
       false;
 
+
     input.value =
       topValues[i];
+
 
     input.placeholder =
       'LaTeX';
 
+
     input.oninput =
       ()=>{
-        topValues[i] = input.value;
+
+        topValues[i] =
+          input.value;
+
         render();
+
       };
+
 
     card.appendChild(input);
 
 
     const multLabel =
       document.createElement('label');
+
 
     multLabel.className =
       'mult-box';
@@ -1030,60 +1105,150 @@ function buildControls(){
     const multCheck =
       document.createElement('input');
 
+
     multCheck.type =
       'checkbox';
+
 
     multCheck.checked =
       evenMultiplicity[i];
 
+
     multCheck.onchange =
       ()=>{
-        evenMultiplicity[i] = multCheck.checked;
+
+        evenMultiplicity[i] =
+          multCheck.checked;
+
         render();
+
       };
 
 
     multLabel.appendChild(multCheck);
 
+
     multLabel.appendChild(
-      document.createTextNode('Multiplicidad par')
+      document.createTextNode(
+        'Multiplicidad par'
+      )
     );
+
 
     card.appendChild(multLabel);
 
 
+    const showLabel =
+      document.createElement('label');
+
+
+    showLabel.className =
+      'mult-box';
+
+
+    const showCheck =
+      document.createElement('input');
+
+
+    showCheck.type =
+      'checkbox';
+
+
+    showCheck.checked =
+      showPointLabel[i];
+
+
+    showCheck.onchange =
+      ()=>{
+
+        showPointLabel[i] =
+          showCheck.checked;
+
+        render();
+
+      };
+
+
+    showLabel.appendChild(showCheck);
+
+
+    showLabel.appendChild(
+      document.createTextNode(
+        'Mostrar etiqueta debajo'
+      )
+    );
+
+
+    card.appendChild(showLabel);
+
+
     const quick =
       document.createElement('div');
+
 
     quick.className =
       'quick';
 
 
     quick.appendChild(
-      quickButton('0','0',v=>{
-        topValues[i] = v;
-        input.value = v;
-        render();
-      })
+      quickButton(
+        '0',
+        '0',
+        v=>{
+
+          topValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
     );
 
-    quick.appendChild(
-      quickButton('∄','\\nexists',v=>{
-        topValues[i] = v;
-        input.value = v;
-        render();
-      })
-    );
 
     quick.appendChild(
-      quickButton('vacío','',v=>{
-        topValues[i] = v;
-        input.value = v;
-        render();
-      })
+      quickButton(
+        '∄',
+        '\\nexists',
+        v=>{
+
+          topValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
     );
+
+
+    quick.appendChild(
+      quickButton(
+        'vacío',
+        '',
+        v=>{
+
+          topValues[i] =
+            v;
+
+          input.value =
+            v;
+
+          render();
+
+        }
+      )
+    );
+
 
     card.appendChild(quick);
+
 
     T.appendChild(card);
 
@@ -1109,14 +1274,19 @@ async function mathFragment(
 
     await MathJax.startup.promise;
 
+
     const container =
       await MathJax.tex2svgPromise(
         String(tex),
-        { display:false }
+        {
+          display:false
+        }
       );
+
 
     const source =
       container.querySelector('svg');
+
 
     if(!source){
       return '';
@@ -1131,10 +1301,17 @@ async function mathFragment(
         .map(Number);
 
 
-    const vbX = viewBox[0];
-    const vbY = viewBox[1];
-    const vbW = viewBox[2];
-    const vbH = viewBox[3];
+    const vbX =
+      viewBox[0];
+
+    const vbY =
+      viewBox[1];
+
+    const vbW =
+      viewBox[2];
+
+    const vbH =
+      viewBox[3];
 
 
     if(!vbW || !vbH){
@@ -1150,10 +1327,17 @@ async function mathFragment(
 
 
     if(align === 'right'){
-      drawX = x - width;
+
+      drawX =
+        x - width;
+
     }
+
     else{
-      drawX = x - width/2;
+
+      drawX =
+        x - width/2;
+
     }
 
 
@@ -1206,7 +1390,9 @@ function fullLeftExpression(){
 
 
   if(expr){
+
     return `\\operatorname{Sg}\\,${expr}`;
+
   }
 
 
@@ -1221,13 +1407,7 @@ async function render(){
     ++renderVersion;
 
 
-  if(!prepareState()){
-
-    $('prev').innerHTML = '';
-    $('code').value = '';
-    return;
-
-  }
+  prepareState();
 
 
   await MathJax.startup.promise;
@@ -1270,9 +1450,11 @@ async function render(){
 
 
   const lineEnd =
-    n === 1
+    n === 0
     ? LM + 2*U
-    : xs[n-1] + U;
+    : n === 1
+      ? LM + 2*U
+      : xs[n-1] + U;
 
 
   const W =
@@ -1283,23 +1465,35 @@ async function render(){
     [];
 
 
-  centers.push(
-    LM + U/2
-  );
-
-
-  for(let i=1; i<n; i++){
+  if(n === 0){
 
     centers.push(
-      (xs[i-1] + xs[i]) / 2
+      (LM + lineEnd) / 2
     );
 
   }
 
+  else{
 
-  centers.push(
-    xs[n-1] + U/2
-  );
+    centers.push(
+      LM + U/2
+    );
+
+
+    for(let i=1; i<n; i++){
+
+      centers.push(
+        (xs[i-1] + xs[i]) / 2
+      );
+
+    }
+
+
+    centers.push(
+      xs[n-1] + U/2
+    );
+
+  }
 
 
   let svg =
@@ -1334,12 +1528,18 @@ async function render(){
   `;
 
 
+  /*
+    SG + expresión
+    Ahora está alineado verticalmente
+    con los signos de los intervalos.
+  */
+
   svg +=
     await mathFragment(
       fullLeftExpression(),
       LM - 18,
-      y0,
-      31,
+      y0 - 31,
+      29,
       'right'
     );
 
@@ -1382,6 +1582,7 @@ async function render(){
     const x =
       xs[i];
 
+
     const top =
       topValues[i].trim();
 
@@ -1389,7 +1590,8 @@ async function render(){
     if(evenMultiplicity[i]){
 
       const sep =
-        4;
+        2;
+
 
       svg += `
         <line
@@ -1429,14 +1631,18 @@ async function render(){
     }
 
 
-    svg +=
-      await mathFragment(
-        points[i],
-        x,
-        y0 + 32,
-        28,
-        'center'
-      );
+    if(showPointLabel[i]){
+
+      svg +=
+        await mathFragment(
+          points[i],
+          x,
+          y0 + 32,
+          28,
+          'center'
+        );
+
+    }
 
 
     if(top){
@@ -1458,7 +1664,8 @@ async function render(){
   for(let i=0; i<intervalValues.length; i++){
 
     const tex =
-      intervalValues[i].trim();
+      intervalValues[i]
+        .trim();
 
 
     if(!tex){
@@ -1509,14 +1716,6 @@ function generateTikz(){
     points.length;
 
 
-  if(!n){
-
-    $('code').value = '';
-    return;
-
-  }
-
-
   const X0 =
     2;
 
@@ -1526,7 +1725,9 @@ function generateTikz(){
 
 
   const L =
-    X0 + DX*(n-1) + 2;
+    n === 0
+    ? 4
+    : X0 + DX*(n-1) + 2;
 
 
   const xs =
@@ -1540,21 +1741,35 @@ function generateTikz(){
     [];
 
 
-  centers.push(1);
-
-
-  for(let i=1; i<n; i++){
+  if(n === 0){
 
     centers.push(
-      (xs[i-1] + xs[i]) / 2
+      L/2
     );
 
   }
 
+  else{
 
-  centers.push(
-    xs[n-1] + 1
-  );
+    centers.push(
+      1
+    );
+
+
+    for(let i=1; i<n; i++){
+
+      centers.push(
+        (xs[i-1] + xs[i]) / 2
+      );
+
+    }
+
+
+    centers.push(
+      xs[n-1] + 1
+    );
+
+  }
 
 
   let t =
@@ -1579,8 +1794,12 @@ function generateTikz(){
   );
 
 
+  /*
+    SG alineado con los signos
+  */
+
   t.push(
-    `  \\node[anchor=east] at (-0.25,0) {$${fullLeftExpression()}$};`
+    `  \\node[anchor=east] at (-0.25,0.5) {$${fullLeftExpression()}$};`
   );
 
 
@@ -1613,10 +1832,11 @@ function generateTikz(){
     if(evenMultiplicity[i]){
 
       const leftX =
-        (x - 0.07).toFixed(2);
+        (x - 0.035).toFixed(3);
+
 
       const rightX =
-        (x + 0.07).toFixed(2);
+        (x + 0.035).toFixed(3);
 
 
       t.push(
@@ -1635,13 +1855,18 @@ function generateTikz(){
     }
 
 
-    t.push(
-      `  \\node[below=2pt] at (${x},-0.12) {$${points[i]}$};`
-    );
+    if(showPointLabel[i]){
+
+      t.push(
+        `  \\node[below=2pt] at (${x},-0.12) {$${points[i]}$};`
+      );
+
+    }
 
 
     const top =
-      topValues[i].trim();
+      topValues[i]
+        .trim();
 
 
     if(top){
@@ -1658,7 +1883,8 @@ function generateTikz(){
   for(let i=0; i<intervalValues.length; i++){
 
     const tex =
-      intervalValues[i].trim();
+      intervalValues[i]
+        .trim();
 
 
     if(!tex){
@@ -1696,6 +1922,7 @@ function generateTikz(){
 function updatePoints(){
 
   buildControls();
+
   render();
 
 }
@@ -1743,6 +1970,7 @@ async ()=>{
   catch(e){
 
     ta.select();
+
 
     document.execCommand(
       'copy'
@@ -1819,7 +2047,9 @@ function save(
       blob =
         new Blob(
           [data],
-          { type:type }
+          {
+            type:type
+          }
         );
 
     }
@@ -1867,6 +2097,7 @@ function save(
   catch(e){
 
     console.error(e);
+
 
     note(
       'No se pudo descargar el archivo'
@@ -2014,7 +2245,9 @@ window.addEventListener(
 
     await MathJax.startup.promise;
 
+
     buildControls();
+
 
     render();
 
