@@ -58,13 +58,11 @@ window.MathJax = {
   --danger:#b42318;
 }
 
-
 *,
 *::before,
 *::after{
   box-sizing:inherit;
 }
-
 
 body{
   margin:0;
@@ -72,7 +70,6 @@ body{
   color:var(--text);
   font:16px/1.5 Figtree,system-ui,sans-serif;
 }
-
 
 main{
   max-width:1080px;
@@ -82,18 +79,15 @@ main{
   gap:16px;
 }
 
-
 h1{
   font-size:1.5rem;
   margin:0;
 }
 
-
 p.sub{
   margin:0;
   color:var(--mute);
 }
-
 
 section{
   background:var(--card);
@@ -103,19 +97,16 @@ section{
   box-shadow:0 1px 2px rgba(0,0,0,.03);
 }
 
-
 h2{
   font-size:1rem;
   margin:0 0 10px;
 }
-
 
 label{
   display:block;
   font-weight:600;
   margin-bottom:4px;
 }
-
 
 input[type=text],
 select,
@@ -129,20 +120,17 @@ textarea{
   font:inherit;
 }
 
-
 textarea{
   min-height:220px;
   font:13px/1.5 ui-monospace,Consolas,monospace;
   resize:vertical;
 }
 
-
 input[type=text]:hover,
 select:hover,
 textarea:hover{
   border-color:var(--blue);
 }
-
 
 input:focus-visible,
 select:focus-visible,
@@ -151,7 +139,6 @@ button:focus-visible{
   outline:2px solid var(--blue);
   outline-offset:2px;
 }
-
 
 .hint-highlight,
 .info{
@@ -166,19 +153,16 @@ button:focus-visible{
   line-height:1.55;
 }
 
-
 .hint-highlight code,
 .info code{
   font-family:ui-monospace,Consolas,monospace;
 }
-
 
 .grid{
   display:grid;
   gap:10px;
   grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
 }
-
 
 .cell{
   border:1px solid var(--line);
@@ -190,11 +174,9 @@ button:focus-visible{
   color:#1d2233;
 }
 
-
 .cell b{
   font-weight:600;
 }
-
 
 .point-label-visible,
 .interval-label-visible{
@@ -202,13 +184,11 @@ button:focus-visible{
   font-size:1rem;
 }
 
-
 .quick{
   display:flex;
   gap:4px;
   flex-wrap:wrap;
 }
-
 
 .quick button{
   min-width:42px;
@@ -225,24 +205,20 @@ button:focus-visible{
     transform .05s ease;
 }
 
-
 .quick button:hover{
   background:#f2f4f8;
   border-color:var(--blue);
 }
 
-
 .quick button:active{
   transform:translateY(1px);
 }
-
 
 .sg-input-row{
   display:flex;
   align-items:stretch;
   gap:8px;
 }
-
 
 .sg-fixed{
   display:flex;
@@ -259,11 +235,9 @@ button:focus-visible{
   font-size:1.05rem;
 }
 
-
 .sg-input-row input{
   flex:1;
 }
-
 
 .row{
   display:flex;
@@ -273,7 +247,6 @@ button:focus-visible{
   margin-top:8px;
 }
 
-
 .row label{
   display:inline-flex;
   gap:6px;
@@ -281,7 +254,6 @@ button:focus-visible{
   font-weight:400;
   margin:0;
 }
-
 
 .btn{
   padding:8px 16px;
@@ -297,16 +269,13 @@ button:focus-visible{
     transform .05s ease;
 }
 
-
 .btn:hover{
   background:var(--blue-dark);
 }
 
-
 .btn:active{
   transform:translateY(1px);
 }
-
 
 .err{
   color:var(--danger);
@@ -314,12 +283,10 @@ button:focus-visible{
   margin-top:6px;
 }
 
-
 .small-status{
   font-size:.9rem;
   color:var(--mute);
 }
-
 
 .mult-box{
   display:flex;
@@ -329,11 +296,9 @@ button:focus-visible{
   margin-top:2px;
 }
 
-
 .mult-box input[type=checkbox]{
   width:auto;
 }
-
 
 .preview-dock{
   position:fixed;
@@ -347,13 +312,11 @@ button:focus-visible{
   box-shadow:0 -4px 14px rgba(0,0,0,.10);
 }
 
-
 .preview-dock-inner{
   max-width:1080px;
   margin:0 auto;
   padding:6px 16px 8px;
 }
-
 
 .preview-dock-title{
   font-size:.9rem;
@@ -362,14 +325,12 @@ button:focus-visible{
   color:var(--text);
 }
 
-
 .preview-scroll{
   overflow-x:auto;
   overflow-y:hidden;
   min-height:105px;
   background:#ffffff;
 }
-
 
 .preview-scroll svg{
   display:block;
@@ -380,7 +341,6 @@ button:focus-visible{
   color:var(--text);
 }
 
-
 @media (max-width:600px){
 
   body{
@@ -388,10 +348,7 @@ button:focus-visible{
   }
 
   main{
-    padding:
-      12px
-      10px
-      175px;
+    padding:12px 10px 175px;
     gap:12px;
   }
 
@@ -711,18 +668,24 @@ let lastSvg = null;
 let renderVersion = 0;
 
 
+/* =========================================================
+   PUNTOS
+   ========================================================= */
+
 function readPoints(){
 
   return $('points')
     .value
     .split(';')
-    .map(
-      s => s.trim()
-    )
+    .map(s => s.trim())
     .filter(Boolean);
 
 }
 
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
 
 function prepareState(){
 
@@ -788,6 +751,10 @@ function prepareState(){
 }
 
 
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
 function quickButton(
   label,
   value,
@@ -811,6 +778,10 @@ function quickButton(
 }
 
 
+/* =========================================================
+   TEXTO VISIBLE
+   ========================================================= */
+
 function visiblePointLabel(tex){
 
   return String(tex)
@@ -828,6 +799,10 @@ function visiblePointLabel(tex){
 
 }
 
+
+/* =========================================================
+   CONTROLES
+   ========================================================= */
 
 function buildControls(){
 
@@ -897,14 +872,11 @@ function buildControls(){
     input.type =
       'text';
 
-
     input.spellcheck =
       false;
 
-
     input.value =
       intervalValues[i];
-
 
     input.placeholder =
       'LaTeX';
@@ -1067,14 +1039,11 @@ function buildControls(){
     input.type =
       'text';
 
-
     input.spellcheck =
       false;
 
-
     input.value =
       topValues[i];
-
 
     input.placeholder =
       'LaTeX';
@@ -1093,6 +1062,8 @@ function buildControls(){
 
     card.appendChild(input);
 
+
+    /* MULTIPLICIDAD PAR */
 
     const multLabel =
       document.createElement('label');
@@ -1138,6 +1109,8 @@ function buildControls(){
     card.appendChild(multLabel);
 
 
+    /* MOSTRAR ETIQUETA */
+
     const showLabel =
       document.createElement('label');
 
@@ -1181,6 +1154,8 @@ function buildControls(){
 
     card.appendChild(showLabel);
 
+
+    /* BOTONES RÁPIDOS */
 
     const quick =
       document.createElement('div');
@@ -1256,6 +1231,10 @@ function buildControls(){
 
 }
 
+
+/* =========================================================
+   MATHJAX NORMAL
+   ========================================================= */
 
 async function mathFragment(
   tex,
@@ -1345,10 +1324,6 @@ async function mathFragment(
       y - height/2;
 
 
-    const inside =
-      source.innerHTML;
-
-
     return `
       <svg
         x="${drawX}"
@@ -1360,7 +1335,7 @@ async function mathFragment(
         overflow="visible"
         color="currentColor"
       >
-        ${inside}
+        ${source.innerHTML}
       </svg>
     `;
 
@@ -1381,6 +1356,194 @@ async function mathFragment(
 }
 
 
+/* =========================================================
+   MATHJAX CON TAMAÑO TIPOGRÁFICO UNIFORME
+
+   Esta función se usa para los valores de x debajo de
+   la recta.
+
+   No fuerza a todas las expresiones a tener la misma altura.
+   Respeta la altura natural que MathJax asigna a cada símbolo
+   manteniendo una escala tipográfica común.
+   ========================================================= */
+
+async function mathFragmentUniform(
+  tex,
+  x,
+  baselineY,
+  scale = 17
+){
+
+  if(!tex || !String(tex).trim()){
+    return '';
+  }
+
+
+  try{
+
+    await MathJax.startup.promise;
+
+
+    const container =
+      await MathJax.tex2svgPromise(
+        String(tex),
+        {
+          display:false
+        }
+      );
+
+
+    const source =
+      container.querySelector('svg');
+
+
+    if(!source){
+      return '';
+    }
+
+
+    const viewBox =
+      source
+        .getAttribute('viewBox')
+        .trim()
+        .split(/\s+/)
+        .map(Number);
+
+
+    const vbX =
+      viewBox[0];
+
+    const vbY =
+      viewBox[1];
+
+    const vbW =
+      viewBox[2];
+
+    const vbH =
+      viewBox[3];
+
+
+    if(!vbW || !vbH){
+      return '';
+    }
+
+
+    /*
+      MathJax indica la altura y anchura naturales
+      normalmente en unidades ex.
+    */
+
+    const heightAttr =
+      source.getAttribute('height') || '1ex';
+
+
+    const widthAttr =
+      source.getAttribute('width') || '1ex';
+
+
+    const hMatch =
+      heightAttr.match(
+        /([0-9.]+)/
+      );
+
+
+    const wMatch =
+      widthAttr.match(
+        /([0-9.]+)/
+      );
+
+
+    let naturalH =
+      hMatch
+      ? parseFloat(hMatch[1])
+      : 1;
+
+
+    let naturalW =
+      wMatch
+      ? parseFloat(wMatch[1])
+      : naturalH * vbW / vbH;
+
+
+    if(!Number.isFinite(naturalH) || naturalH <= 0){
+
+      naturalH =
+        1;
+
+    }
+
+
+    if(!Number.isFinite(naturalW) || naturalW <= 0){
+
+      naturalW =
+        naturalH * vbW / vbH;
+
+    }
+
+
+    /*
+      La misma constante scale se utiliza para todos.
+      De esta forma a, b, 1, alpha, etc. conservan
+      exactamente la misma escala tipográfica.
+    */
+
+    const height =
+      naturalH * scale;
+
+
+    const width =
+      naturalW * scale;
+
+
+    const drawX =
+      x - width/2;
+
+
+    /*
+      La parte inferior queda situada aproximadamente
+      en la misma posición para todas las etiquetas.
+    */
+
+    const drawY =
+      baselineY - height/2;
+
+
+    return `
+      <svg
+        x="${drawX}"
+        y="${drawY}"
+        width="${width}"
+        height="${height}"
+        viewBox="${vbX} ${vbY} ${vbW} ${vbH}"
+        preserveAspectRatio="xMidYMid meet"
+        overflow="visible"
+        color="currentColor"
+      >
+        ${source.innerHTML}
+      </svg>
+    `;
+
+  }
+
+  catch(e){
+
+    console.error(
+      'Error LaTeX:',
+      tex,
+      e
+    );
+
+    return '';
+
+  }
+
+}
+
+
+/* =========================================================
+   SG
+   ========================================================= */
+
 function fullLeftExpression(){
 
   const expr =
@@ -1400,6 +1563,10 @@ function fullLeftExpression(){
 
 }
 
+
+/* =========================================================
+   RENDER
+   ========================================================= */
 
 async function render(){
 
@@ -1528,11 +1695,7 @@ async function render(){
   `;
 
 
-  /*
-    SG + expresión
-    Ahora está alineado verticalmente
-    con los signos de los intervalos.
-  */
+  /* SG ALINEADO CON LOS SIGNOS */
 
   svg +=
     await mathFragment(
@@ -1543,6 +1706,8 @@ async function render(){
       'right'
     );
 
+
+  /* RECTA */
 
   svg += `
     <line
@@ -1556,6 +1721,8 @@ async function render(){
     />
   `;
 
+
+  /* SÍMBOLO JUNTO A LA FLECHA */
 
   const arrowLabel =
     $('arrowLabel')
@@ -1577,6 +1744,8 @@ async function render(){
   }
 
 
+  /* PUNTOS */
+
   for(let i=0; i<n; i++){
 
     const x =
@@ -1586,6 +1755,8 @@ async function render(){
     const top =
       topValues[i].trim();
 
+
+    /* MULTIPLICIDAD PAR */
 
     if(evenMultiplicity[i]){
 
@@ -1631,19 +1802,27 @@ async function render(){
     }
 
 
+    /*
+      VALOR DE x
+
+      Se usa mathFragmentUniform para que todos los
+      valores tengan la misma escala tipográfica.
+    */
+
     if(showPointLabel[i]){
 
       svg +=
-        await mathFragment(
+        await mathFragmentUniform(
           points[i],
           x,
           y0 + 32,
-          28,
-          'center'
+          17
         );
 
     }
 
+
+    /* VALOR SOBRE EL PUNTO */
 
     if(top){
 
@@ -1660,6 +1839,8 @@ async function render(){
 
   }
 
+
+  /* SIGNOS DE LOS INTERVALOS */
 
   for(let i=0; i<intervalValues.length; i++){
 
@@ -1709,6 +1890,10 @@ async function render(){
 
 }
 
+
+/* =========================================================
+   TIKZ
+   ========================================================= */
 
 function generateTikz(){
 
@@ -1794,19 +1979,21 @@ function generateTikz(){
   );
 
 
-  /*
-    SG alineado con los signos
-  */
+  /* SG ALINEADO CON LOS SIGNOS */
 
   t.push(
     `  \\node[anchor=east] at (-0.25,0.5) {$${fullLeftExpression()}$};`
   );
 
 
+  /* RECTA */
+
   t.push(
     `  \\draw[->] (0,0) -- (${L},0);`
   );
 
+
+  /* SÍMBOLO JUNTO A LA FLECHA */
 
   const arrowLabel =
     $('arrowLabel')
@@ -1822,6 +2009,8 @@ function generateTikz(){
 
   }
 
+
+  /* PUNTOS */
 
   for(let i=0; i<n; i++){
 
@@ -1855,6 +2044,11 @@ function generateTikz(){
     }
 
 
+    /*
+      En TikZ LaTeX ya mantiene automáticamente
+      el mismo tamaño tipográfico para todos los valores.
+    */
+
     if(showPointLabel[i]){
 
       t.push(
@@ -1879,6 +2073,8 @@ function generateTikz(){
 
   }
 
+
+  /* INTERVALOS */
 
   for(let i=0; i<intervalValues.length; i++){
 
@@ -1919,6 +2115,10 @@ function generateTikz(){
 }
 
 
+/* =========================================================
+   ACTUALIZACIÓN
+   ========================================================= */
+
 function updatePoints(){
 
   buildControls();
@@ -1927,6 +2127,10 @@ function updatePoints(){
 
 }
 
+
+/* =========================================================
+   EVENTOS
+   ========================================================= */
 
 $('points').addEventListener(
   'input',
@@ -1952,6 +2156,10 @@ $('full').addEventListener(
 );
 
 
+/* =========================================================
+   COPIAR
+   ========================================================= */
+
 $('copy').onclick =
 async ()=>{
 
@@ -1970,7 +2178,6 @@ async ()=>{
   catch(e){
 
     ta.select();
-
 
     document.execCommand(
       'copy'
@@ -1993,6 +2200,10 @@ async ()=>{
 };
 
 
+/* =========================================================
+   MENSAJES
+   ========================================================= */
+
 function note(t){
 
   $('dlmsg').textContent =
@@ -2009,6 +2220,10 @@ function note(t){
 }
 
 
+/* =========================================================
+   EXPORTAR SVG
+   ========================================================= */
+
 function exportSvg(){
 
   if(!lastSvg){
@@ -2023,6 +2238,10 @@ function exportSvg(){
 
 }
 
+
+/* =========================================================
+   GUARDAR
+   ========================================================= */
 
 function save(
   filename,
@@ -2108,6 +2327,10 @@ function save(
 }
 
 
+/* =========================================================
+   DESCARGAR SVG
+   ========================================================= */
+
 $('dlsvg').onclick =
 ()=>{
 
@@ -2130,6 +2353,10 @@ $('dlsvg').onclick =
 
 };
 
+
+/* =========================================================
+   DESCARGAR PNG
+   ========================================================= */
 
 $('dlpng').onclick =
 ()=>{
@@ -2239,15 +2466,17 @@ $('dlpng').onclick =
 };
 
 
+/* =========================================================
+   INICIO
+   ========================================================= */
+
 window.addEventListener(
   'load',
   async ()=>{
 
     await MathJax.startup.promise;
 
-
     buildControls();
-
 
     render();
 
